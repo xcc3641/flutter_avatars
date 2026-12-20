@@ -112,6 +112,27 @@ void main() {
     expect(player.time, 0.8);
   });
 
+  test('switching fps caps does not keep the previous cadence', () {
+    const long = [Block(BloubState.idle, 100)];
+    var calls = 0;
+    void count(double _) => calls++;
+    final player = _player(
+        BotSettings(cycle: long, playing: true, fps: 60, onElapsedChange: count))
+      ..mount();
+    for (final (second, fps) in [(0, 60.0), (1, 30.0), (2, 15.0), (3, 0.0)]) {
+      final start = second * 1000.0;
+      player.update(BotSettings(
+          cycle: long, playing: true, fps: fps, onElapsedChange: count));
+      player.tick(start);
+      calls = 0;
+      // 60 Hz frames on a 0.1 ms grid, as browsers report them.
+      for (var frame = 1; frame <= 60; frame++) {
+        player.tick(start + (frame * 10000 / 60).round() / 10);
+      }
+      expect(calls, fps == 0 ? 60 : fps.toInt(), reason: 'fps $fps');
+    }
+  });
+
   test('fps caps how often the clock advances', () {
     var frames = 0;
     final player = _player(const BotSettings(fps: 10))..mount();
