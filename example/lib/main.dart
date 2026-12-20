@@ -131,7 +131,8 @@ class _PreviewState extends State<Preview> {
   late PlushTransition _transition =
       PlushTransition.values.asNameMap()[q['transition']] ??
           PlushTransition.flip;
-  late double _size = double.tryParse(q['size'] ?? '') ?? 280;
+  late double _size =
+      (double.tryParse(q['size'] ?? '') ?? 280).clamp(16, 320).toDouble();
   late bool _still = q['still'] == '1';
   bool _follow = false;
   late bool _plushGallery = q['gallery'] == 'plush';
@@ -301,9 +302,9 @@ class _PreviewState extends State<Preview> {
               SizedBox(
                 width: 180,
                 child: Slider(
-                  min: 24,
+                  min: 16,
                   max: 320,
-                  divisions: 74,
+                  divisions: 304,
                   value: _size,
                   onChanged: (v) => setState(() => _size = v),
                 ),
