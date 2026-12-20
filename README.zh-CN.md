@@ -6,7 +6,8 @@
 
 <p align="center">
   Flutter 动画头像，扁平和毛绒两种风格。14 种可变形外形、16 种表情、15 种状态。<br />
-  <a href="https://github.com/meowsora/bloub">Bloub</a> v1.0.0（作者 Jérémy Perret 与 MeowSora，<a href="https://github.com/meowsora/bloub/blob/v1.0.0/LICENSE">MIT</a>）的<b>非官方 Flutter 移植</b>。
+  <a href="https://github.com/meowsora/bloub">Bloub</a>（作者 Jérémy Perret 与 MeowSora）的<b>非官方 Flutter 移植</b>。<br />
+  平面头像基于 Bloub v2.0.1，毛绒头像基于 Bloub v1.0.0，两部分都是 <a href="LICENSE">MIT</a>。
 </p>
 
 <p align="center">
@@ -24,7 +25,23 @@
 BloubBot(shape: BloubShape.ghost, state: BloubState.thinking)
 ```
 
-Bloub 的引擎逐行移植成纯 Dart，直接画在 `Canvas` 上。不用 WebView，不联网，没有原生代码。Golden 测试逐帧对照原版 TypeScript 引擎。
+Bloub 的引擎逐行移植成纯 Dart，直接画在 `Canvas` 上。不用 WebView，不联网，没有原生代码。Golden 测试逐帧对照原版 TypeScript 引擎：平面对照 v2.0.1，毛绒逻辑对照 v1.0.0。
+
+## 上游版本
+
+| 部分 | Bloub 版本 | 许可 |
+| --- | --- | --- |
+| `BloubBot` 和共享引擎 | v2.0.1（`acac622`） | MIT |
+| `PlushBot` 和 45 张毛绒贴图 | v1.0.0（`d832de5`） | MIT |
+
+Bloub 在 commit `e712fad5` 之后新增的毛绒内容使用 PolyForm Noncommercial 许可，本包一概不含。
+
+### Bloub v2 改了什么
+
+- **平面头像和引擎**：源码与 v1.0.0 完全相同，平面输出不变。v2 新增了一条测试：切换帧率上限后不保留旧节奏。本移植有同样的测试，已通过。
+- **Playground**：尺寸滑杆改为 16–320 px、步长 1 px，example 已同步。
+- **毛绒头像**：小尺寸自定义外形的眼睛加宽、默认视线更靠中间、染色毛发阴影更深。这些是 PolyForm Noncommercial，没有移植，`PlushBot` 保持 v1.0.0 的表现。
+- **许可和构建**：毛绒许可拆分、改用 TypeScript 7 构建，都不影响本移植。
 
 ## 特性
 
@@ -127,11 +144,11 @@ cd example && flutter run -d chrome
 - React 和 SVG 专属参数：`className`、`style`、`layer`、`assetBase` 和服务端渲染。
 - 极小 SVG 尺寸下的眼睛亚像素防抖。
 - 粒子 API 的 `DotRender.color` 字段。
-- Bloub v1.0.0 之后新增的一切。之后的毛绒内容使用 PolyForm Noncommercial 许可，本包不包含。
+- Bloub v2 的毛绒改动（见上）。它们使用 PolyForm Noncommercial 许可。
 
 ## 致谢
 
-动画数据、算法和 45 张毛绒贴图来自 [Bloub](https://github.com/meowsora/bloub) v1.0.0，作者 Jérémy Perret 与 MeowSora，MIT 许可。Bloub 本身基于 Jérémy Perret 的 Bloub v0.7.0。本移植与原作者无关，也未获其背书。
+动画数据和算法来自 [Bloub](https://github.com/meowsora/bloub)，作者 Jérémy Perret 与 MeowSora：平面头像和引擎取自 v2.0.1，毛绒头像和 45 张贴图取自 v1.0.0，都是 MIT 许可。Bloub 本身基于 Jérémy Perret 的 Bloub v0.7.0。本移植与原作者无关，也未获其背书。
 
 ## 许可
 

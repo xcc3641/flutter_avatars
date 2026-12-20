@@ -3,7 +3,7 @@ description: >-
   Animated flat and plush avatars for Flutter. An unofficial port of Bloub:
   14 morphing shapes, 16 expressions, pointer tracking and states such as
   thinking, wink, wide and notify, drawn natively on a Canvas.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 topics:
   - avatar

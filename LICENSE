@@ -22,11 +22,19 @@ SOFTWARE.
 
 -------------------------------------------------------------------------------
 
-This package is an unofficial port of Bloub (@meowsora/bloub) v1.0.0
-(https://github.com/meowsora/bloub, tag v1.0.0). The animation data,
-algorithms and the 45 plush WebP textures in assets/plush/ come from that
-release, which was published under the MIT License below. No material added to
-Bloub after v1.0.0 under the PolyForm Noncommercial License is included.
+This package is an unofficial port of Bloub (@meowsora/bloub,
+https://github.com/meowsora/bloub), used under the MIT License below:
+
+- The flat avatar and the shared animation engine follow Bloub v2.0.1
+  (tag v2.0.1, commit acac622): the flat entry and src/core/, which Bloub
+  licenses under MIT.
+- The plush avatar and the 45 plush WebP textures in assets/plush/ come from
+  Bloub v1.0.0 (tag v1.0.0, commit d832de5), the last release whose plush code
+  and artwork are MIT licensed.
+
+No plush contribution made after Bloub commit
+e712fad5e593ee1718ea0973622210b90e2ebb28, which Bloub licenses under the
+PolyForm Noncommercial License 1.0.0, is included.
 
 Bloub adapts the animation data, implementation and plush artwork from Bloub
 v0.7.0 by Jérémy Perret (NorbertBodziony/bloub commit

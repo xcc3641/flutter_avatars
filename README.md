@@ -6,7 +6,8 @@
 
 <p align="center">
   Animated flat and plush avatars for Flutter. 14 morphing shapes, 16 expressions, 15 states.<br />
-  An <b>unofficial Flutter port</b> of <a href="https://github.com/meowsora/bloub">Bloub</a> v1.0.0 by Jérémy Perret and MeowSora (<a href="https://github.com/meowsora/bloub/blob/v1.0.0/LICENSE">MIT</a>).
+  An <b>unofficial Flutter port</b> of <a href="https://github.com/meowsora/bloub">Bloub</a> by Jérémy Perret and MeowSora.<br />
+  Flat avatars follow Bloub v2.0.1, plush avatars Bloub v1.0.0. Both parts are <a href="LICENSE">MIT</a>.
 </p>
 
 <p align="center">
@@ -24,7 +25,23 @@
 BloubBot(shape: BloubShape.ghost, state: BloubState.thinking)
 ```
 
-The Bloub engine is ported line by line to pure Dart and drawn on a `Canvas`. It needs no WebView, no network and no native code. Golden tests check every frame against the original TypeScript engine.
+The Bloub engine is ported line by line to pure Dart and drawn on a `Canvas`. It needs no WebView, no network and no native code. Golden tests check every frame against the original TypeScript engine: v2.0.1 for the flat avatar, v1.0.0 for the plush logic.
+
+## Upstream versions
+
+| Part | Bloub version | License |
+| --- | --- | --- |
+| `BloubBot` and the shared engine | v2.0.1 (`acac622`) | MIT |
+| `PlushBot` and the 45 plush textures | v1.0.0 (`d832de5`) | MIT |
+
+Plush work added to Bloub after commit `e712fad5` is licensed under PolyForm Noncommercial. None of it is included.
+
+### What Bloub v2 changed
+
+- **Flat avatar and engine**: the source is identical to v1.0.0, so the flat output does not change. v2 adds a test that switching frame-rate caps drops the old cadence. This port has the same test, and it passes.
+- **Playground**: the size slider now goes from 16 to 320 px in 1 px steps. The example matches it.
+- **Plush avatar**: wider eyes on small custom shapes, a more centred neutral gaze and deeper tinted fur. These are PolyForm Noncommercial, so they are not ported. `PlushBot` behaves like v1.0.0.
+- **Licensing and build**: the plush licence split and a TypeScript 7 build. Neither affects this port.
 
 ## Features
 
@@ -127,11 +144,11 @@ Open `?compare` to see the 5-by-5 grid used to check this port against the origi
 - React and SVG-specific props: `className`, `style`, `layer`, `assetBase` and server-side rendering.
 - Subpixel eye stabilisation for very small SVG sizes.
 - The `DotRender.color` field of the particle API.
-- Anything added to Bloub after v1.0.0. Later plush work is licensed under PolyForm Noncommercial and is not included.
+- Plush changes from Bloub v2 (see above). They are licensed under PolyForm Noncommercial.
 
 ## Credits
 
-Animation data, algorithms and the 45 plush textures come from [Bloub](https://github.com/meowsora/bloub) v1.0.0 by Jérémy Perret and MeowSora, MIT licensed. Bloub itself builds on Bloub v0.7.0 by Jérémy Perret. This port is not affiliated with or endorsed by the original authors.
+Animation data and algorithms come from [Bloub](https://github.com/meowsora/bloub) by Jérémy Perret and MeowSora: the flat avatar and engine from v2.0.1, the plush avatar and its 45 textures from v1.0.0. Both are MIT licensed. Bloub itself builds on Bloub v0.7.0 by Jérémy Perret. This port is not affiliated with or endorsed by the original authors.
 
 ## License
 
