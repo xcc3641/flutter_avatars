@@ -21,6 +21,9 @@ mixin AvatarHost<T extends StatefulWidget> on State<T>
   /// Called on every frame tick, before the player advances.
   void onHostTick(double ms) {}
 
+  /// Called on every frame tick, after the player advances.
+  void afterHostTick() {}
+
   @override
   Ticker createTicker(TickerCallback onTick) =>
       Ticker(onTick, debugLabel: 'BloubAvatar');
@@ -64,6 +67,7 @@ mixin AvatarHost<T extends StatefulWidget> on State<T>
     final ms = elapsed.inMicroseconds / 1000;
     onHostTick(ms);
     player.tick(ms);
+    afterHostTick();
   }
 
   void _syncTicker() {

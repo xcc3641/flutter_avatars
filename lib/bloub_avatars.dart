@@ -14,3 +14,6 @@ export 'src/core/geometry.dart' show bodyRadius, halfViewBox, viewBoxSize;
 export 'src/core/shapes.dart' show BloubShape;
 export 'src/core/states.dart' show BloubState, sequence;
 export 'src/flat/bloub_bot.dart' show BloubBot, BloubBotController;
+export 'src/plush/catalogue.dart' show PlushCharacter, PlushState;
+export 'src/plush/plush_bot.dart' show PlushBot;
+export 'src/plush/transition.dart' show PlushTransition;

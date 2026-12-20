@@ -46,11 +46,13 @@ Future<ui.Image> tintImage(ui.Image source, int rgb) async {
   if (data == null) throw StateError('plush: unable to read texture');
   final px = data.buffer.asUint8List();
   final ramp = tintRamp(rgb);
+  // Raw pixel images are premultiplied, so scale the tinted colour by alpha.
   for (var i = 0; i < px.length; i += 4) {
     final g = px[i] * 3;
-    px[i] = ramp[g];
-    px[i + 1] = ramp[g + 1];
-    px[i + 2] = ramp[g + 2];
+    final a = px[i + 3];
+    px[i] = (ramp[g] * a + 127) ~/ 255;
+    px[i + 1] = (ramp[g + 1] * a + 127) ~/ 255;
+    px[i + 2] = (ramp[g + 2] * a + 127) ~/ 255;
   }
   final completer = Completer<ui.Image>();
   ui.decodeImageFromPixels(px, source.width, source.height,
