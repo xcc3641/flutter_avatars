@@ -1,4 +1,4 @@
-// Output-for-output checks against Bloub v1.0.0's TypeScript engine.
+// Output-for-output checks against the TypeScript engine of Bloub v2.0.1.
 // Fixtures come from `bun tool/goldens.ts`.
 import 'package:bloub_avatars/src/core/contour.dart';
 import 'package:bloub_avatars/src/core/cycles.dart';

@@ -1,19 +1,20 @@
-// Emits test/fixtures/goldens.json from Bloub v1.0.0's own engine so the Dart
-// port can be checked output-for-output.
+// Emits test/fixtures/goldens.json so the Dart port can be checked
+// output-for-output: flat and engine scenarios from Bloub v2.0.1, plush logic
+// from Bloub v1.0.0 (the last MIT plush release).
 //
 //   bun tool/goldens.ts
 import { writeFileSync } from 'node:fs'
-import { BotEngine } from '../ref/bloub-v1.0.0/src/core/engine.ts'
-import type { BotFrame, Look } from '../ref/bloub-v1.0.0/src/core/engine.ts'
-import { SHAPES, SHAPE_BY_ID, inkColor } from '../ref/bloub-v1.0.0/src/core/shapes.ts'
-import { EXPRESSIONS, EXPRESSION_BY_ID } from '../ref/bloub-v1.0.0/src/core/expressions.ts'
-import { STATES, SEQUENCE } from '../ref/bloub-v1.0.0/src/core/states.ts'
-import type { StateId } from '../ref/bloub-v1.0.0/src/core/states.ts'
-import { RINGS, SWOOSH, COMET_RIBBONS, particles, popCurve } from '../ref/bloub-v1.0.0/src/core/decor.ts'
-import { eyePoses, liveliness } from '../ref/bloub-v1.0.0/src/core/face.ts'
-import { lookTarget, spinLook } from '../ref/bloub-v1.0.0/src/core/gaze.ts'
-import { blockAt, defaultCycle, offsetOf } from '../ref/bloub-v1.0.0/src/core/cycles.ts'
-import { createRng } from '../ref/bloub-v1.0.0/src/core/math.ts'
+import { BotEngine } from '../ref/bloub-v2.0.1/src/core/engine.ts'
+import type { BotFrame, Look } from '../ref/bloub-v2.0.1/src/core/engine.ts'
+import { SHAPES, SHAPE_BY_ID, inkColor } from '../ref/bloub-v2.0.1/src/core/shapes.ts'
+import { EXPRESSIONS, EXPRESSION_BY_ID } from '../ref/bloub-v2.0.1/src/core/expressions.ts'
+import { STATES, SEQUENCE } from '../ref/bloub-v2.0.1/src/core/states.ts'
+import type { StateId } from '../ref/bloub-v2.0.1/src/core/states.ts'
+import { RINGS, SWOOSH, COMET_RIBBONS, particles, popCurve } from '../ref/bloub-v2.0.1/src/core/decor.ts'
+import { eyePoses, liveliness } from '../ref/bloub-v2.0.1/src/core/face.ts'
+import { lookTarget, spinLook } from '../ref/bloub-v2.0.1/src/core/gaze.ts'
+import { blockAt, defaultCycle, offsetOf } from '../ref/bloub-v2.0.1/src/core/cycles.ts'
+import { createRng } from '../ref/bloub-v2.0.1/src/core/math.ts'
 import { PLUSH_CHARACTERS, GENERIC_PAD } from '../ref/bloub-v1.0.0/src/plush/catalogue.ts'
 import {
   faceGrowth, unsquash, restCapsule, lidMask, thinkingDots, sleepZs, dotsToggle, NO_DOTS,
@@ -255,6 +256,7 @@ const plush = (() => {
 })()
 
 const out = {
+  sources: { engine: 'bloub v2.0.1 (acac622)', plush: 'bloub v1.0.0 (d832de5)' },
   rng: rngSeq,
   shapes: SHAPES.map((s) => ({ id: s.id, radii: s.radii })),
   inkColor: ['blue', '#ABCDEF', 'nope', '#12345', undefined].map((v) => inkColor(v as never)),

@@ -1,4 +1,4 @@
-// Output-for-output checks of the plush logic against Bloub v1.0.0.
+// Output-for-output checks of the plush logic against Bloub v1.0.0 (MIT).
 import 'package:bloub_avatars/src/core/colors.dart';
 import 'package:bloub_avatars/src/core/expressions.dart';
 import 'package:bloub_avatars/src/core/gaze.dart';
