@@ -1,17 +1,12 @@
-# bloub_avatars_example
+# bloub_avatars example
 
-A new Flutter project.
+A copy of the Bloub playground: flat and plush stages, shapes, colours,
+expressions, transitions, size, follow and a gallery of every state.
 
-## Getting Started
+```sh
+flutter run -d chrome
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Query parameters: `shape`, `color`, `expression`, `character`, `transition`,
+`size`, `state`, `gallery`, `still`, `dark`. Add `?compare` for the 5×5 grid
+used to check the port against the original.
