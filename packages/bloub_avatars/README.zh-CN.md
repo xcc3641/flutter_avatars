@@ -56,12 +56,14 @@ Bloub 在 commit `e712fad5` 之后新增的毛绒内容使用 PolyForm Noncommer
 
 ## 安装
 
-本包未发布到 pub.dev，用 path 或 git 依赖：
+本包未发布到 pub.dev，用 git 依赖：
 
 ```yaml
 dependencies:
   bloub_avatars:
-    path: ../bloub_avatars
+    git:
+      url: https://github.com/xcc3641/flutter_avatars.git
+      path: packages/bloub_avatars
 ```
 
 ## 用法

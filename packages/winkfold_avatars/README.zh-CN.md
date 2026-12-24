@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xcc3641/winkfold_avatars/main/doc/banner-dark.gif">
-    <img src="https://raw.githubusercontent.com/xcc3641/winkfold_avatars/main/doc/banner-light.gif" width="864" alt="一排 8 个 Winkfold 头像在眨眼、晃动">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xcc3641/flutter_avatars/main/doc/banner-dark.gif">
+    <img src="https://raw.githubusercontent.com/xcc3641/flutter_avatars/main/doc/banner-light.gif" width="864" alt="一排 8 个 Winkfold 头像在眨眼、晃动">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/xcc3641/winkfold_avatars/blob/main/README.md">English</a> · <b>简体中文</b>
+  <a href="https://github.com/xcc3641/flutter_avatars/blob/main/packages/winkfold_avatars/README.md">English</a> · <b>简体中文</b>
 </p>
 
 <p align="center">

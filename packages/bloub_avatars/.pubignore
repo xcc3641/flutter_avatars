@@ -2,3 +2,7 @@ ref/
 tool/
 .idea/
 *.iml
+build/
+.dart_tool/
+/pubspec.lock
+.DS_Store

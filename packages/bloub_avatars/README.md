@@ -56,12 +56,14 @@ Plush work added to Bloub after commit `e712fad5` is licensed under PolyForm Non
 
 ## Install
 
-This package is not published to pub.dev. Use a path or git dependency:
+This package is not published to pub.dev. Use a git dependency:
 
 ```yaml
 dependencies:
   bloub_avatars:
-    path: ../bloub_avatars
+    git:
+      url: https://github.com/xcc3641/flutter_avatars.git
+      path: packages/bloub_avatars
 ```
 
 ## Usage

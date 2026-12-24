@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xcc3641/winkfold_avatars/main/doc/banner-dark.gif">
-    <img src="https://raw.githubusercontent.com/xcc3641/winkfold_avatars/main/doc/banner-light.gif" width="864" alt="Eight Winkfold avatars blinking and moving in a row">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xcc3641/flutter_avatars/main/doc/banner-dark.gif">
+    <img src="https://raw.githubusercontent.com/xcc3641/flutter_avatars/main/doc/banner-light.gif" width="864" alt="Eight Winkfold avatars blinking and moving in a row">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="https://github.com/xcc3641/winkfold_avatars/blob/main/README.zh-CN.md">简体中文</a>
+  <b>English</b> · <a href="https://github.com/xcc3641/flutter_avatars/blob/main/packages/winkfold_avatars/README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">

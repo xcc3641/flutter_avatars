@@ -4,9 +4,9 @@ description: >-
   of Winkfold: 86 hand-drawn characters across four packs, picked from any
   name and rendered natively with blink, hop, eye-tracking and tap reactions.
 version: 0.1.0
-homepage: https://github.com/xcc3641/winkfold_avatars
-repository: https://github.com/xcc3641/winkfold_avatars
-issue_tracker: https://github.com/xcc3641/winkfold_avatars/issues
+homepage: https://github.com/xcc3641/flutter_avatars/tree/main/packages/winkfold_avatars
+repository: https://github.com/xcc3641/flutter_avatars/tree/main/packages/winkfold_avatars
+issue_tracker: https://github.com/xcc3641/flutter_avatars/issues
 topics:
   - avatar
   - animation
