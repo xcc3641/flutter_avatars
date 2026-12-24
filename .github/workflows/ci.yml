@@ -29,7 +29,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter analyze
+      # Infos do not fail the build: new stable releases add deprecations. Warnings and errors do.
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter analyze --no-fatal-infos
         working-directory: packages/${{ matrix.package }}/example
       - run: flutter test

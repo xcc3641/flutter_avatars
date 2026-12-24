@@ -6,8 +6,8 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:winkfold_avatars/winkfold_avatars.dart';
 
@@ -24,16 +24,13 @@ Future<void> _save(WidgetTester tester, String name) async {
   });
 }
 
-Widget _host(Widget child) => MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: const Color(0xFFF3F2EF),
-        body: Align(
-          alignment: Alignment.topLeft,
-          child: RepaintBoundary(
-            key: _key,
-            child: Container(color: const Color(0xFFF3F2EF), padding: const EdgeInsets.all(12), child: child),
-          ),
+Widget _host(Widget child) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: RepaintBoundary(
+          key: _key,
+          child: Container(color: const Color(0xFFF3F2EF), padding: const EdgeInsets.all(12), child: child),
         ),
       ),
     );
