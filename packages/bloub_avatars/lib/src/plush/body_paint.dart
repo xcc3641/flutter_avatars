@@ -51,8 +51,8 @@ Uint16List _meshIndices() => _indices ??= () {
       return Uint16List.fromList(out);
     }();
 
-void paintWarp(Canvas canvas, ui.Image before, ui.Image after,
-    List<double> ra, List<double> rb, double blend) {
+void paintWarp(Canvas canvas, ui.Image before, ui.Image after, List<double> ra,
+    List<double> rb, double blend) {
   final cols = _segments + 1;
   final n = _rings.length * cols;
   final pos = Float32List(n * 2);
@@ -87,8 +87,8 @@ void paintWarp(Canvas canvas, ui.Image before, ui.Image after,
   void mesh(ui.Image image, Float32List uv, double alpha, BlendMode mode) {
     final vertices = ui.Vertices.raw(ui.VertexMode.triangles, pos,
         textureCoordinates: uv, indices: indices);
-    final shader = ImageShader(image, TileMode.decal, TileMode.decal,
-        Matrix4.identity().storage,
+    final shader = ImageShader(
+        image, TileMode.decal, TileMode.decal, Matrix4.identity().storage,
         filterQuality: FilterQuality.medium);
     canvas.saveLayer(
         plushView,
@@ -190,8 +190,8 @@ void paintDissolve(
   final noise = dissolveNoise();
   if (noise == null) {
     // Crossfade until the noise field is ready.
-    paintBodyImage(canvas, before,
-        Paint()..color = Color.fromRGBO(0, 0, 0, 1 - blend));
+    paintBodyImage(
+        canvas, before, Paint()..color = Color.fromRGBO(0, 0, 0, 1 - blend));
     paintBodyImage(
         canvas, after, Paint()..color = Color.fromRGBO(0, 0, 0, blend));
     return;

@@ -162,8 +162,7 @@ double _progress(double now, double at) =>
 
 // Keep source profiles and weights so interrupted morphs can reuse cached eye
 // corrections.
-void _retarget<T extends Object>(
-    _Morph<T> track, T to, double now, T visible) {
+void _retarget<T extends Object>(_Morph<T> track, T to, double now, T visible) {
   if (identical(track.to, to)) return;
   final t = _progress(now, track.at);
   for (final source in track.sources.keys.toList()) {
@@ -218,7 +217,8 @@ Pose _blendPose(Pose a, Pose b, double t, double turnOffset) {
     arcs: [
       for (final r in a.arcs)
         r.copyWith(id: 'a${ai++}', opacity: r.opacity * out),
-      for (final r in b.arcs) r.copyWith(id: 'b${r.id}', opacity: r.opacity * t),
+      for (final r in b.arcs)
+        r.copyWith(id: 'b${r.id}', opacity: r.opacity * t),
     ],
     notif: badge == null
         ? null
@@ -321,7 +321,11 @@ class BotEngine {
   /// restore natural gaze. [morph] defaults to [lookMorph]; zero snaps.
   void setLook(Look? look, double now, [double morph = lookMorph]) {
     if (look != null &&
-        !(look.yaw + look.pitch + look.mix + look.spin + look.wander +
+        !(look.yaw +
+                look.pitch +
+                look.mix +
+                look.spin +
+                look.wander +
                 (look.blink ?? 1))
             .isFinite) {
       return;
@@ -351,8 +355,7 @@ class BotEngine {
     return pose;
   }
 
-  Vec2 _offsetAtTime(double now, BloubState state, Look look) =>
-      _morphOffset(
+  Vec2 _offsetAtTime(double now, BloubState state, Look look) => _morphOffset(
         _shape,
         now,
         (List<double> radii) => _morphOffset(_expression, now,
@@ -397,8 +400,8 @@ class BotEngine {
     if (_frozenStart != null) return _frozenStart;
     final prev = _prev;
     if (prev == null) return null;
-    return _posed(prev.def, math.max(0, now - _tPrev + _previousPosePhase),
-        shape, expr);
+    return _posed(
+        prev.def, math.max(0, now - _tPrev + _previousPosePhase), shape, expr);
   }
 
   Pose _blendedPose(double now) {
@@ -423,7 +426,8 @@ class BotEngine {
     if (since >= def.morph || prev == null) return offset;
     final before = _frozenOffset ?? _offsetAtTime(now, prev, look);
     final ratio = easeOutQuint(clamp(since / def.morph));
-    return Vec2(lerp(before.x, offset.x, ratio), lerp(before.y, offset.y, ratio));
+    return Vec2(
+        lerp(before.x, offset.x, ratio), lerp(before.y, offset.y, ratio));
   }
 
   /// Transition from the visible pose to [id] starting at [now] seconds.
@@ -435,8 +439,7 @@ class BotEngine {
     final next = id.def;
     final interrupted = _prev != null && now - _tCur < current.morph;
     _frozenStart = interrupted ? _blendedPose(now) : null;
-    _frozenOffset =
-        interrupted ? _blendedOffset(now, _lookAtTime(now)) : null;
+    _frozenOffset = interrupted ? _blendedOffset(now, _lookAtTime(now)) : null;
 
     final frozen = _frozenStart;
     if (frozen != null) {
@@ -472,8 +475,7 @@ class BotEngine {
     final alive = pose.eyeAlpha > _visible;
     final look = _lookAtTime(now);
     final offset = _blendedOffset(now, look);
-    final life =
-        liveliness(now, wander: alive ? look.wander : 0, blink: alive);
+    final life = liveliness(now, wander: alive ? look.wander : 0, blink: alive);
 
     final gaze = HeadGaze(
       yaw: lerp(pose.gaze.yaw, look.yaw, look.mix) + life.dYaw - look.spin,
@@ -503,8 +505,8 @@ class BotEngine {
 
     final eyes = <RenderedEye>[];
     if (alive) {
-      final poses = projectEyes(
-          _GazeFace(gaze, pose.split, pose.eyes), pose.sil, R);
+      final poses =
+          projectEyes(_GazeFace(gaze, pose.split, pose.eyes), pose.sil, R);
       for (final i in const [0, 1]) {
         final e = poses[i];
         final visibility = eyeVisibility(e.depth);

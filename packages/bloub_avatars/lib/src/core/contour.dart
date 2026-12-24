@@ -77,7 +77,8 @@ Silhouette silhouetteOf(List<double> profile,
     Silhouette(radii: List.of(profile), rot: rot, cx: cx, cy: cy);
 
 /// Circular silhouette.
-Silhouette circle(double radius, {double rot = 0, double cx = 0, double cy = 0}) =>
+Silhouette circle(double radius,
+        {double rot = 0, double cx = 0, double cy = 0}) =>
     Silhouette(
       radii: List.filled(profileSamples, radius),
       rot: rot,

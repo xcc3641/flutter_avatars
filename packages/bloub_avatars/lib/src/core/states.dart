@@ -457,8 +457,8 @@ final List<StateDef> states = [
         eyeAlpha: clamp((t - 2) / 0.35),
         arcs: List.generate(
           cometRibbons.length,
-          (i) => ArcSpec(
-              id: 'cm$i', seed: cometRibbons[i], t: t, opacity: fade),
+          (i) =>
+              ArcSpec(id: 'cm$i', seed: cometRibbons[i], t: t, opacity: fade),
         ),
       );
     },

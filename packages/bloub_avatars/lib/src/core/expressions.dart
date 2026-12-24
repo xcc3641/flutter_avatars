@@ -161,10 +161,10 @@ class BloubExpression implements FaceGeometry {
 
   /// Blend the face geometry from [a] at 0 to [b] at 1. The result uses the
   /// ID of [b].
-  static BloubExpression blend(
-      BloubExpression a, BloubExpression b, double t) {
+  static BloubExpression blend(BloubExpression a, BloubExpression b, double t) {
     final f = blendFace(a, b, t);
-    return BloubExpression(id: b.id, gaze: f.gaze, split: f.split, eyes: f.eyes);
+    return BloubExpression(
+        id: b.id, gaze: f.gaze, split: f.split, eyes: f.eyes);
   }
 
   @override
@@ -210,5 +210,8 @@ Face blendFace(FaceGeometry a, FaceGeometry b, double t) => Face(
         roll: lerp(a.gaze.roll, b.gaze.roll, t),
       ),
       lerp(a.split, b.split, t),
-      [_lerpEyeCfg(a.eyes[0], b.eyes[0], t), _lerpEyeCfg(a.eyes[1], b.eyes[1], t)],
+      [
+        _lerpEyeCfg(a.eyes[0], b.eyes[0], t),
+        _lerpEyeCfg(a.eyes[1], b.eyes[1], t)
+      ],
     );

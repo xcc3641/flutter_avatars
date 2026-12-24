@@ -87,11 +87,10 @@ class BotPlayer extends ChangeNotifier {
         ? (index: 0, elapsed: initialPhase)
         : blockAt(props.blocks, initialPhase);
     final blocks = props.blocks;
-    _index = props.block != null &&
-            props.block! >= 0 &&
-            props.block! < blocks.length
-        ? props.block!
-        : start.index;
+    _index =
+        props.block != null && props.block! >= 0 && props.block! < blocks.length
+            ? props.block!
+            : start.index;
     _elapsed = blocks.isNotEmpty
         ? (props.elapsed ?? (props.block == null ? start.elapsed : 0.0))
         : 0.0;
@@ -232,8 +231,7 @@ class BotPlayer extends ChangeNotifier {
   bool _inUpdate = false;
 
   // Defer callbacks raised while the framework is building.
-  void _emit(VoidCallback call) =>
-      _inUpdate ? scheduleMicrotask(call) : call();
+  void _emit(VoidCallback call) => _inUpdate ? scheduleMicrotask(call) : call();
 
   void _apply(int i, [double from = 0, bool notify = false]) {
     final blocks = _props.blocks;
@@ -295,10 +293,10 @@ class BotPlayer extends ChangeNotifier {
     if (rect == null || rect.width == 0 || rect.height == 0) return;
     if (!_aiming) {
       // Continue an active gaze or release from its current pose.
-      _turnSince = _clock < _releaseUntil ||
-              (_props.gaze != null && _clock > _phase)
-          ? double.negativeInfinity
-          : _clock;
+      _turnSince =
+          _clock < _releaseUntil || (_props.gaze != null && _clock > _phase)
+              ? double.negativeInfinity
+              : _clock;
     }
     final view = viewport();
     final halfWidth = view.width / 2 < 1 ? 1.0 : view.width / 2;
@@ -344,16 +342,13 @@ class BotPlayer extends ChangeNotifier {
         current.duration > 0) {
       _elapsed = _clock - _blockStart;
       if (_elapsed + timeEpsilon >= current.duration) {
-        final position =
-            blockAt(blocks, offsetOf(blocks, _index) + _elapsed);
+        final position = blockAt(blocks, offsetOf(blocks, _index) + _elapsed);
         // Count boundaries by time, even across laps. Bound the work for tiny
         // durations.
         final end = _clock - position.elapsed;
         final limit = blocks.length > 256 ? blocks.length : 256;
         var at = _blockStart + current.duration;
-        for (var step = 1;
-            step <= limit && at < end - timeEpsilon;
-            step++) {
+        for (var step = 1; step <= limit && at < end - timeEpsilon; step++) {
           final block = blocks[(_index + step) % blocks.length];
           _enterBlock(_engine, block.state, at);
           at += block.duration;
@@ -436,13 +431,11 @@ class BotPlayer extends ChangeNotifier {
     // A seek can be echoed back through controlled props. Keep its fractional
     // offset.
     final blocks = props.blocks;
-    final block = props.block != null &&
-            props.block! >= 0 &&
-            props.block! < blocks.length
-        ? props.block
-        : null;
-    final moved =
-        block != null && block != _index && block != previous.block;
+    final block =
+        props.block != null && props.block! >= 0 && props.block! < blocks.length
+            ? props.block
+            : null;
+    final moved = block != null && block != _index && block != previous.block;
     final changedCycle = !listEquals(blocks, previous.blocks);
     final leavingCycle = changedCycle && (props.standalone || blocks.isEmpty);
     final refilled =
@@ -513,9 +506,8 @@ class BotPlayer extends ChangeNotifier {
 
     // Swap the face with its texture, even when the next frame is far away.
     final cut = props.cut != null && props.cut != previous.cut;
-    final morphAt = cut || props.frozenAt != null
-        ? _clock - BotEngine.shapeMorph
-        : _clock;
+    final morphAt =
+        cut || props.frozenAt != null ? _clock - BotEngine.shapeMorph : _clock;
     final changedShape = props.shape != previous.shape;
     final changedFace = props.face != previous.face;
 

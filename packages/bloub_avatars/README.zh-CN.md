@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/demo.gif" width="640" alt="扁平和毛绒两种 Bloub 头像在思考，然后变形成六边形">
+  <img src="https://raw.githubusercontent.com/xcc3641/flutter_avatars/main/packages/bloub_avatars/doc/demo.gif" width="640" alt="扁平和毛绒两种 Bloub 头像在思考，然后变形成六边形">
 </p>
 
 <h1 align="center">bloub_avatars</h1>
@@ -11,10 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <b>简体中文</b>
+  <a href="https://github.com/xcc3641/flutter_avatars/blob/main/packages/bloub_avatars/README.md">English</a> · <b>简体中文</b>
 </p>
 
 <p align="center">
+  <a href="https://pub.dev/packages/bloub_avatars"><img src="https://img.shields.io/pub/v/bloub_avatars.svg" alt="pub package" /></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/platform-android%20%7C%20ios%20%7C%20web%20%7C%20macos%20%7C%20windows%20%7C%20linux-blue.svg" alt="Platform" />
 </p>
@@ -56,14 +57,9 @@ Bloub 在 commit `e712fad5` 之后新增的毛绒内容使用 PolyForm Noncommer
 
 ## 安装
 
-本包未发布到 pub.dev，用 git 依赖：
-
 ```yaml
 dependencies:
-  bloub_avatars:
-    git:
-      url: https://github.com/xcc3641/flutter_avatars.git
-      path: packages/bloub_avatars
+  bloub_avatars: ^0.2.0
 ```
 
 ## 用法

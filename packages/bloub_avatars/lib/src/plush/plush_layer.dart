@@ -146,8 +146,8 @@ void _eye(Canvas canvas, PlushScene scene, RenderedEye eye, PlushPad pad,
   if (w <= 0 || h <= 0) return;
   final pieces = padPieces(pad, w, h);
   final axes = unsquash(m, eye.open);
-  final lid = lidMask(m, eye.open, eye.rest, (x: w / 2, y: h / 2),
-      padExtent(pieces));
+  final lid =
+      lidMask(m, eye.open, eye.rest, (x: w / 2, y: h / 2), padExtent(pieces));
   final ox = r4(pad.dx * bodyRadius + dx);
   final oy = r4(pad.dy * bodyRadius + dy);
   final scale = scene.eyeScale;
@@ -221,8 +221,8 @@ void _eye(Canvas canvas, PlushScene scene, RenderedEye eye, PlushPad pad,
 void paintPlush(Canvas canvas, Size size, BotFrame frame, double time,
     double clock, PlushScene scene, bool hideEyes) {
   if (scene.fallback) {
-    paintFlatFrame(canvas, size,
-        hideEyes ? frame.withEyes(const []) : frame, scene.ink, scene.paper);
+    paintFlatFrame(canvas, size, hideEyes ? frame.withEyes(const []) : frame,
+        scene.ink, scene.paper);
     return;
   }
   final change = scene.change;
@@ -256,8 +256,7 @@ void paintPlush(Canvas canvas, Size size, BotFrame frame, double time,
         ], scene.eyeScale);
 
   final alpha = clamp(frame.bodyAlpha);
-  canvas.saveLayer(
-      plushView, Paint()..color = Color.fromRGBO(0, 0, 0, alpha));
+  canvas.saveLayer(plushView, Paint()..color = Color.fromRGBO(0, 0, 0, alpha));
   if (step.sx != 1 || step.sy != 1) canvas.scale(step.sx, step.sy);
 
   final before = change.before.image;

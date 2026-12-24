@@ -10,9 +10,8 @@ const double grayMidpoint = 0.55;
 const double _gamma = 0.6;
 const double _sheen = 0.08;
 
-double _lin(double c) => c <= 0.04045
-    ? c / 12.92
-    : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+double _lin(double c) =>
+    c <= 0.04045 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
 
 double _srgb(double c) => c <= 0.0031308
     ? c * 12.92
@@ -42,7 +41,8 @@ Uint8List tintRamp(int rgb, {double gamma = _gamma, double sheen = _sheen}) {
 
 /// Recolour a grayscale texture with [tintRamp], keeping its alpha.
 Future<ui.Image> tintImage(ui.Image source, int rgb) async {
-  final data = await source.toByteData(format: ui.ImageByteFormat.rawStraightRgba);
+  final data =
+      await source.toByteData(format: ui.ImageByteFormat.rawStraightRgba);
   if (data == null) throw StateError('plush: unable to read texture');
   final px = data.buffer.asUint8List();
   final ramp = tintRamp(rgb);

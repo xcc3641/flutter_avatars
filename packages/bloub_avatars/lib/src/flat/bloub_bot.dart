@@ -1,4 +1,3 @@
-
 import 'package:flutter/widgets.dart';
 
 import '../core/colors.dart';
@@ -142,8 +141,7 @@ class BloubBot extends StatefulWidget {
   State<BloubBot> createState() => _BloubBotState();
 }
 
-class _BloubBotState extends State<BloubBot>
-    with AvatarHost<BloubBot> {
+class _BloubBotState extends State<BloubBot> with AvatarHost<BloubBot> {
   @override
   BotSettings get hostSettings => BotSettings(
         shape: widget.shape,
@@ -219,4 +217,3 @@ class _FlatPainter extends CustomPainter {
   bool shouldRepaint(_FlatPainter old) =>
       old.player != player || old.ink != ink || old.paper != paper;
 }
-

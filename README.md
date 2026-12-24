@@ -7,7 +7,7 @@ Animated avatars for Flutter, drawn natively. No WebView, no network.
 | Package | Use it for | Install from |
 | --- | --- | --- |
 | [winkfold_avatars](packages/winkfold_avatars) | User avatars: a name in, always the same character out | [pub.dev](https://pub.dev/packages/winkfold_avatars) |
-| [bloub_avatars](packages/bloub_avatars) | An assistant or mascot that shows what it is doing | Git |
+| [bloub_avatars](packages/bloub_avatars) | An assistant or mascot that shows what it is doing | [pub.dev](https://pub.dev/packages/bloub_avatars) |
 
 ## winkfold_avatars
 
@@ -35,14 +35,9 @@ WinkfoldAvatar(name: 'Ada Lovelace')
 
 A flat or plush character with 14 shapes, 16 expressions and states such as thinking, notify and sleep. Suits chatbots and status indicators.
 
-Not on pub.dev yet:
-
 ```yaml
 dependencies:
-  bloub_avatars:
-    git:
-      url: https://github.com/xcc3641/flutter_avatars.git
-      path: packages/bloub_avatars
+  bloub_avatars: ^0.2.0
 ```
 
 ```dart

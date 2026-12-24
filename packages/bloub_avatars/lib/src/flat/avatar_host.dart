@@ -97,8 +97,10 @@ mixin AvatarHost<T extends StatefulWidget> on State<T>
     if (event.kind == PointerDeviceKind.touch) return;
     if (event is PointerRemovedEvent) {
       player.pointerMoved(null);
-    } else if (event is PointerHoverEvent || event is PointerMoveEvent ||
-        event is PointerAddedEvent || event is PointerDownEvent) {
+    } else if (event is PointerHoverEvent ||
+        event is PointerMoveEvent ||
+        event is PointerAddedEvent ||
+        event is PointerDownEvent) {
       player.pointerMoved(event.position);
     }
   }

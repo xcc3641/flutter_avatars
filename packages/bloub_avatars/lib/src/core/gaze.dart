@@ -79,7 +79,7 @@ Look spinLook(double t) => Look(
 
 /// Convert normalized pointer offsets and turn progress into a gaze target.
 ///
-/// [nx] and [ny] are in [-1, 1], positive to the right and downwards.
+/// [nx] and [ny] are in `[-1, 1]`, positive to the right and downwards.
 Look lookTarget({
   required double nx,
   required double ny,

@@ -1,10 +1,12 @@
 name: bloub_avatars
 description: >-
-  Animated flat and plush avatars for Flutter. An unofficial port of Bloub:
-  14 morphing shapes, 16 expressions, pointer tracking and states such as
-  thinking, wink, wide and notify, drawn natively on a Canvas.
+  Animated flat and plush avatars for Flutter, an unofficial port of Bloub.
+  Morphing shapes, expressions and states such as thinking, wink and notify,
+  drawn on a Canvas.
 version: 0.2.0
-publish_to: none
+homepage: https://github.com/xcc3641/flutter_avatars/tree/main/packages/bloub_avatars
+repository: https://github.com/xcc3641/flutter_avatars/tree/main/packages/bloub_avatars
+issue_tracker: https://github.com/xcc3641/flutter_avatars/issues
 topics:
   - avatar
   - animation

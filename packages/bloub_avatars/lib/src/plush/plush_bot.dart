@@ -96,7 +96,11 @@ final Map<PlushState, GazeScript> _frozenGazes = {
 
 DotsTrack _track(bool on) => on
     ? DotsTrack(
-        phase: noDots.phase, at: noDots.at, from: 1, on: true, exit: noDots.exit)
+        phase: noDots.phase,
+        at: noDots.at,
+        from: 1,
+        on: true,
+        exit: noDots.exit)
     : noDots;
 
 class _PlushBotState extends State<PlushBot> with AvatarHost<PlushBot> {
@@ -115,13 +119,11 @@ class _PlushBotState extends State<PlushBot> with AvatarHost<PlushBot> {
 
   int get _rgb => widget.color.toARGB32() & 0xFFFFFF;
 
-  Color get _requestedInk =>
-      widget.character?.ink ?? Color(0xFF000000 | _rgb);
+  Color get _requestedInk => widget.character?.ink ?? Color(0xFF000000 | _rgb);
 
   BloubShape get _requestedShape => widget.character?.shape ?? widget.shape;
 
-  String get _bodyFile =>
-      widget.character?.body ?? shapeBody(_requestedShape);
+  String get _bodyFile => widget.character?.body ?? shapeBody(_requestedShape);
 
   List<PlushPad> get _requestedPads => widget.character?.pads ?? genericPads;
 
@@ -231,9 +233,7 @@ class _PlushBotState extends State<PlushBot> with AvatarHost<PlushBot> {
     final fallback = _fallback;
     final state = widget.state;
     return BotSettings(
-      shape: fallback
-          ? _requestedShape
-          : BloubShape.values[_body.shapeIndex],
+      shape: fallback ? _requestedShape : BloubShape.values[_body.shapeIndex],
       expression: _face,
       state: fallback && state == PlushState.thinking
           ? BloubState.thinking
@@ -251,8 +251,7 @@ class _PlushBotState extends State<PlushBot> with AvatarHost<PlushBot> {
   void _initialize() {
     _initialized = true;
     final state = widget.state;
-    _scene.change =
-        BodyChange.settled(_requested(), widget.transition);
+    _scene.change = BodyChange.settled(_requested(), widget.transition);
     _previous = state == PlushState.failed && !_frozen ? null : state;
     _lastLook = lookOf(state);
     _gaze = (_) => lookOf(state);

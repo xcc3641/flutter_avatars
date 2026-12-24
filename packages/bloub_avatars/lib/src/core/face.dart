@@ -130,8 +130,8 @@ List<EyePose> eyePoses(HeadGaze gaze, double scale, [double split = eyeSplit]) {
 
   EyePose build(double side) {
     final (ef, er) = _spin(f, right, _deg(split * side));
-    return EyePose(ef.$1 * scale, ef.$2 * scale, er.$1, er.$2, down.$1,
-        down.$2, ef.$3);
+    return EyePose(
+        ef.$1 * scale, ef.$2 * scale, er.$1, er.$2, down.$1, down.$2, ef.$3);
   }
 
   return [build(-1), build(1)];
@@ -179,10 +179,10 @@ double blinkLid(double t) {
 
 Liveliness liveliness(double t, {double wander = 1, bool blink = true}) {
   return Liveliness(
-    dYaw: (loopNoise(t, 11.3, 0.4) * 5.5 + loopNoise(t, 3.7, 2.1) * 1.6) *
-        wander,
-    dPitch: (loopNoise(t, 9.1, 1.3) * 4.2 + loopNoise(t, 4.3, 0.7) * 1.3) *
-        wander,
+    dYaw:
+        (loopNoise(t, 11.3, 0.4) * 5.5 + loopNoise(t, 3.7, 2.1) * 1.6) * wander,
+    dPitch:
+        (loopNoise(t, 9.1, 1.3) * 4.2 + loopNoise(t, 4.3, 0.7) * 1.3) * wander,
     dRoll: loopNoise(t, 13.7, 3.2) * 2.2 * wander,
     lid: blink ? blinkLid(t) : 1,
     driftX: loopNoise(t, 7.9, 1.9) * 0.006,

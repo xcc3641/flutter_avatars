@@ -7,7 +7,7 @@ Flutter 动画头像，原生绘制，不用 WebView，不联网。
 | 包 | 适合 | 安装来源 |
 | --- | --- | --- |
 | [winkfold_avatars](packages/winkfold_avatars/README.zh-CN.md) | 用户头像：给一个名字，永远得到同一个角色 | [pub.dev](https://pub.dev/packages/winkfold_avatars) |
-| [bloub_avatars](packages/bloub_avatars/README.zh-CN.md) | 助手或吉祥物：用动作表示正在做什么 | Git |
+| [bloub_avatars](packages/bloub_avatars/README.zh-CN.md) | 助手或吉祥物：用动作表示正在做什么 | [pub.dev](https://pub.dev/packages/bloub_avatars) |
 
 ## winkfold_avatars
 
@@ -35,14 +35,9 @@ WinkfoldAvatar(name: 'Ada Lovelace')
 
 扁平或毛绒角色，14 种外形、16 种表情，有思考、通知、睡觉等状态。适合聊天机器人和状态提示。
 
-还没发布到 pub.dev，用 git 依赖：
-
 ```yaml
 dependencies:
-  bloub_avatars:
-    git:
-      url: https://github.com/xcc3641/flutter_avatars.git
-      path: packages/bloub_avatars
+  bloub_avatars: ^0.2.0
 ```
 
 ```dart
