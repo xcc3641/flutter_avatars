@@ -1,0 +1,64 @@
+MIT License
+
+Copyright (c) 2026 bloub_avatars contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+This package is an unofficial port of Bloub (@meowsora/bloub,
+https://github.com/meowsora/bloub), used under the MIT License below:
+
+- The flat avatar and the shared animation engine follow Bloub v2.0.1
+  (tag v2.0.1, commit acac622): the flat entry and src/core/, which Bloub
+  licenses under MIT.
+- The plush avatar and the 45 plush WebP textures in assets/plush/ come from
+  Bloub v1.0.0 (tag v1.0.0, commit d832de5), the last release whose plush code
+  and artwork are MIT licensed.
+
+No plush contribution made after Bloub commit
+e712fad5e593ee1718ea0973622210b90e2ebb28, which Bloub licenses under the
+PolyForm Noncommercial License 1.0.0, is included.
+
+Bloub adapts the animation data, implementation and plush artwork from Bloub
+v0.7.0 by Jérémy Perret (NorbertBodziony/bloub commit
+4194610ee60664a7497c1055d2215e8f0f65b92f).
+
+MIT License
+
+Copyright (c) 2026 Jérémy Perret
+Copyright (c) 2026 MeowSora
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
